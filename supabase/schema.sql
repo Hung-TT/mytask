@@ -107,3 +107,8 @@ CREATE POLICY "Users can manage their own tasks"
       WHERE p.id = project_id AND p.user_id = auth.uid()
     )
   );
+
+-- Explicit role grants (ensures both authenticated users and service_role cron worker have access)
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.user_settings, public.projects, public.tasks TO authenticated;
+GRANT ALL ON TABLE public.user_settings, public.projects, public.tasks TO service_role;
